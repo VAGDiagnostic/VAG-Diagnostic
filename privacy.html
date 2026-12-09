@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAG Diagnostic — Polityka prywatności</title>
+<link rel="stylesheet" href="style.css">
+<script>
+// Język strony: zapisany wybór albo język przeglądarki (pl / de / en).
+(function () {
+  var supported = ['pl', 'en', 'de'];
+
+  function pick() {
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (supported.indexOf(saved) >= 0) return saved;
+    var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    return supported.indexOf(nav) >= 0 ? nav : 'en';
+  }
+
+  function apply(lang) {
+    var dict = (window.TEXTS || {})[lang] || {};
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var text = dict[el.getAttribute('data-t')];
+      if (text != null) el.innerHTML = text;
+    });
+    if (dict.title) document.title = dict.title;
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+        apply(b.dataset.lang);
+      });
+    });
+    apply(pick());
+  });
+})();
+</script>
+<script>
+window.TEXTS = {
+  pl: {
+    title: 'VAG Diagnostic — Polityka prywatności',
+    back: '← Strona główna',
+    body: `
+<h1>Polityka prywatności</h1>
+<p>Obowiązuje od 9 grudnia 2026. Dotyczy aplikacji VAG Diagnostic na Androida.</p>
+<h2>W skrócie</h2>
+<p>Aplikacja nie ma kont użytkowników, reklam ani analityki. Wyniki diagnostyki zostają w Twoim telefonie. Do autora trafia tylko to, co sam wyślesz.</p>
+<h2>Jakie dane aplikacja przetwarza</h2>
+<ul>
+<li><b>Dane z auta</b> odczytane przez adapter OBD2: kody błędów, identyfikacja sterowników, dane na żywo, VIN. Są zapisywane tylko w pamięci telefonu (historia diagnostyki, garaż).</li>
+<li><b>Zdjęcie auta</b>, jeśli je dodasz. Zostaje w telefonie.</li>
+<li><b>Dane auta do logu</b> (marka, model, rok, silnik, adapter), jeśli je wpiszesz.</li>
+</ul>
+<h2>Uprawnienia</h2>
+<ul>
+<li><b>Bluetooth</b> — tylko do połączenia z adapterem OBD2. Aplikacja nie ustala Twojej lokalizacji.</li>
+<li><b>Internet</b> — do zakupu wersji PRO w Google Play i do otwarcia w przeglądarce wyszukiwania kodu błędu. Aplikacja nie wysyła danych z auta na żadne serwery.</li>
+<li><b>Aparat / galeria</b> — tylko gdy sam dodajesz zdjęcie auta, przez systemowe okno wyboru.</li>
+</ul>
+<h2>Kiedy dane opuszczają telefon</h2>
+<p>Tylko gdy sam to zrobisz: eksportujesz raport (PDF, TXT, JSON) albo wysyłasz log testowy, np. e-mailem. W logu testowym VIN i numery seryjne są maskowane. Przed wysłaniem możesz przeczytać plik.</p>
+<p>Jeśli wyślesz log na <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>, używamy go tylko do poprawiania aplikacji (zgodność z autami i adapterami). Nie sprzedajemy go i nie przekazujemy dalej. Na prośbę usuniemy otrzymane logi i wiadomości.</p>
+<h2>Zakupy</h2>
+<p>Płatność za PRO obsługuje Google Play. Aplikacja nie widzi danych Twojej karty.</p>
+<h2>Usunięcie danych</h2>
+<p>Historię usuniesz w aplikacji albo odinstalowując ją (Android usuwa wtedy dane aplikacji).</p>
+<h2>Dzieci</h2>
+<p>Aplikacja nie jest skierowana do dzieci.</p>
+<h2>Zmiany i kontakt</h2>
+<p>O zmianach tej polityki poinformujemy na tej stronie. Pytania: <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>.</p>`
+  },
+  en: {
+    title: 'VAG Diagnostic — Privacy policy',
+    back: '← Home',
+    body: `
+<h1>Privacy policy</h1>
+<p>Effective 9 December 2026. Applies to the VAG Diagnostic Android app.</p>
+<h2>In short</h2>
+<p>The app has no user accounts, ads or analytics. Diagnostic results stay on your phone. We only receive what you send yourself.</p>
+<h2>What data the app handles</h2>
+<ul>
+<li><b>Car data</b> read through the OBD2 adapter: fault codes, control unit identification, live data, VIN. Stored only on your phone (diagnostic history, garage).</li>
+<li><b>A photo of your car</b>, if you add one. It stays on your phone.</li>
+<li><b>Car details for the log</b> (make, model, year, engine, adapter), if you enter them.</li>
+</ul>
+<h2>Permissions</h2>
+<ul>
+<li><b>Bluetooth</b> — only to connect to the OBD2 adapter. The app does not determine your location.</li>
+<li><b>Internet</b> — to buy PRO through Google Play and to open a fault code search in your browser. The app does not send car data to any server.</li>
+<li><b>Camera / gallery</b> — only when you add a car photo yourself, through the system picker.</li>
+</ul>
+<h2>When data leaves your phone</h2>
+<p>Only when you do it yourself: export a report (PDF, TXT, JSON) or send a test log, e.g. by e-mail. VIN and serial numbers are masked in the test log, and you can read the file before sending it.</p>
+<p>If you send a log to <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>, we use it only to improve the app (car and adapter compatibility). We don't sell or share it. On request we delete the logs and messages we received.</p>
+<h2>Purchases</h2>
+<p>PRO payments are handled by Google Play. The app never sees your card details.</p>
+<h2>Deleting data</h2>
+<p>Delete the history in the app, or uninstall it (Android then removes the app's data).</p>
+<h2>Children</h2>
+<p>The app is not directed at children.</p>
+<h2>Changes and contact</h2>
+<p>Changes to this policy will be posted on this page. Questions: <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>.</p>`
+  },
+  de: {
+    title: 'VAG Diagnostic — Datenschutzerklärung',
+    back: '← Startseite',
+    body: `
+<h1>Datenschutzerklärung</h1>
+<p>Gültig ab 9. Dezember 2026. Gilt für die Android-App VAG Diagnostic.</p>
+<h2>Kurz gesagt</h2>
+<p>Die App hat keine Benutzerkonten, keine Werbung und keine Analyse. Diagnoseergebnisse bleiben auf deinem Handy. Wir erhalten nur, was du selbst sendest.</p>
+<h2>Welche Daten die App verarbeitet</h2>
+<ul>
+<li><b>Fahrzeugdaten</b>, die über den OBD2-Adapter gelesen werden: Fehlercodes, Steuergeräte-Identifikation, Live-Daten, FIN. Nur auf deinem Handy gespeichert (Diagnoseverlauf, Garage).</li>
+<li><b>Ein Foto deines Autos</b>, falls du eins hinzufügst. Es bleibt auf dem Handy.</li>
+<li><b>Fahrzeugdaten für das Protokoll</b> (Marke, Modell, Baujahr, Motor, Adapter), falls du sie einträgst.</li>
+</ul>
+<h2>Berechtigungen</h2>
+<ul>
+<li><b>Bluetooth</b> — nur für die Verbindung zum OBD2-Adapter. Die App ermittelt nicht deinen Standort.</li>
+<li><b>Internet</b> — für den Kauf von PRO über Google Play und um eine Fehlercode-Suche im Browser zu öffnen. Die App sendet keine Fahrzeugdaten an Server.</li>
+<li><b>Kamera / Galerie</b> — nur wenn du selbst ein Autofoto hinzufügst, über die Systemauswahl.</li>
+</ul>
+<h2>Wann Daten das Handy verlassen</h2>
+<p>Nur wenn du es selbst tust: einen Bericht exportierst (PDF, TXT, JSON) oder ein Testprotokoll sendest, z. B. per E-Mail. FIN und Seriennummern werden im Testprotokoll maskiert; du kannst die Datei vor dem Senden lesen.</p>
+<p>Wenn du ein Protokoll an <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a> sendest, nutzen wir es nur zur Verbesserung der App (Kompatibilität mit Autos und Adaptern). Wir verkaufen es nicht und geben es nicht weiter. Auf Wunsch löschen wir erhaltene Protokolle und Nachrichten.</p>
+<h2>Käufe</h2>
+<p>Zahlungen für PRO wickelt Google Play ab. Die App sieht deine Kartendaten nie.</p>
+<h2>Daten löschen</h2>
+<p>Lösche den Verlauf in der App oder deinstalliere sie (Android entfernt dann die App-Daten).</p>
+<h2>Kinder</h2>
+<p>Die App richtet sich nicht an Kinder.</p>
+<h2>Änderungen und Kontakt</h2>
+<p>Änderungen dieser Erklärung veröffentlichen wir auf dieser Seite. Fragen: <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>.</p>`
+  }
+};
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./" data-t="back">← Strona główna</a>
+    <nav class="lang" aria-label="Language">
+      <button data-lang="pl">PL</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc" data-t="body">
+  <h1>Polityka prywatności</h1>
+  <p>Kontakt: <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a></p>
+</main>
+<footer>
+  <div class="wrap"><span>© 2026 VAG Diagnostic · <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a></span></div>
+</footer>
+</body>
+</html>

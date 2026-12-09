@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAG Diagnostic</title>
+<meta name="description" content="Diagnostyka VW, Audi, Seat, Škoda i Cupra z telefonu z Androidem i adapterem OBD2 (ELM327).">
+<link rel="stylesheet" href="style.css">
+<script>
+// Język strony: zapisany wybór albo język przeglądarki (pl / de / en).
+(function () {
+  var supported = ['pl', 'en', 'de'];
+
+  function pick() {
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (supported.indexOf(saved) >= 0) return saved;
+    var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    return supported.indexOf(nav) >= 0 ? nav : 'en';
+  }
+
+  function apply(lang) {
+    var dict = (window.TEXTS || {})[lang] || {};
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var text = dict[el.getAttribute('data-t')];
+      if (text != null) el.innerHTML = text;
+    });
+    if (dict.title) document.title = dict.title;
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+        apply(b.dataset.lang);
+      });
+    });
+    apply(pick());
+  });
+})();
+</script>
+<script>
+// Link do pobrania APK: wstaw adres (np. z Dysku Google). Pusty = przycisk ukryty.
+var DOWNLOAD_URL = '';
+window.TEXTS = {
+  pl: {
+    title: 'VAG Diagnostic — diagnostyka VW, Audi, Seat, Škoda, Cupra',
+    hero_h: 'Diagnostyka VW, Audi, Seat, Škoda i Cupra z telefonu',
+    hero_p: 'Adapter OBD2 (ELM327) i telefon z Androidem. Odczyt błędów ze wszystkich sterowników, do których aplikacja się dostanie, opisy w Twoim języku i raport PDF dla warsztatu.',
+    download: 'Pobierz wersję beta',
+    tester: 'Zostań testerem',
+    download_note: 'Na razie tylko Android. Wersja w Google Play — wkrótce.',
+    need_h: 'Czego potrzebujesz',
+    need_1: 'Telefon z Androidem',
+    need_2: 'Adapter OBD2 Bluetooth (ELM327: vLinker, OBDLink, Vgate i inne)',
+    need_3: 'Auto z grupy VAG (ok. 2004 i nowsze)',
+    f1_h: 'UDS i TP2.0', f1_p: 'Nowsze auta po CAN, starsze po TP2.0',
+    f2_h: 'Kody błędów', f2_p: 'Z opisami i linkiem do wyszukania',
+    f3_h: 'Dane na żywo', f3_p: 'Gotowość, DPF w dieslach',
+    f4_h: 'Raport PDF', f4_p: 'TXT i JSON, napięcie akumulatora',
+    test_h: 'Szukamy testerów',
+    test_p: 'Szczególnie z elektrykami i hybrydami (ID.3, ID.4, Enyaq, Q4 e-tron, Born, e-Golf, e-up!, e-tron, Taycan, GTE / iV), starszymi autami TP2.0 i nowymi z zabezpieczonym Gatewayem.',
+    test_1: 'Zainstaluj aplikację i połącz adapter, zapłon włączony.',
+    test_2: 'Wybierz „Skanuj auto” i poczekaj do końca.',
+    test_3: 'Otwórz „Log testowy”, wpisz dane auta (bez VIN) i wybierz „Wyślij log”. VIN i numery seryjne są maskowane.',
+    test_4: 'Wyślij log na <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>.',
+    beta_note: 'Wersja beta może kasować kody błędów — tylko po Twoim potwierdzeniu i nie przy niskim napięciu akumulatora. Sam skan niczego w aucie nie zmienia. Kasuj błąd tylko wtedy, gdy wiesz, skąd się wziął.',
+    contact_h: 'Kontakt',
+    contact_p: 'Pytanie, pomysł albo auto, którego aplikacja nie odczytuje? Napisz.',
+    privacy: 'Polityka prywatności'
+  },
+  en: {
+    title: 'VAG Diagnostic — diagnostics for VW, Audi, Seat, Skoda, Cupra',
+    hero_h: 'Diagnostics for VW, Audi, Seat, Skoda and Cupra on your phone',
+    hero_p: 'An OBD2 adapter (ELM327) and an Android phone. Reads fault codes from every control unit the app can reach, with descriptions in your language and a PDF report for the workshop.',
+    download: 'Download the beta',
+    tester: 'Become a tester',
+    download_note: 'Android only for now. Google Play version coming soon.',
+    need_h: 'What you need',
+    need_1: 'An Android phone',
+    need_2: 'A Bluetooth OBD2 adapter (ELM327: vLinker, OBDLink, Vgate and others)',
+    need_3: 'A VAG group car (about 2004 and newer)',
+    f1_h: 'UDS and TP2.0', f1_p: 'Newer cars over CAN, older over TP2.0',
+    f2_h: 'Fault codes', f2_p: 'With descriptions and a search link',
+    f3_h: 'Live data', f3_p: 'Readiness, DPF on diesels',
+    f4_h: 'PDF report', f4_p: 'TXT and JSON, battery voltage',
+    test_h: 'We’re looking for testers',
+    test_p: 'Especially EVs and hybrids (ID.3, ID.4, Enyaq, Q4 e-tron, Born, e-Golf, e-up!, e-tron, Taycan, GTE / iV), older TP2.0 cars and newer cars with a secured gateway.',
+    test_1: 'Install the app, connect the adapter, ignition on.',
+    test_2: 'Tap “Scan car” and wait until it finishes.',
+    test_3: 'Open “Test log”, fill in the car details (no VIN) and tap “Send log”. VIN and serial numbers are masked.',
+    test_4: 'Send the log to <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>.',
+    beta_note: 'The beta can clear fault codes — only after you confirm, and not when the battery voltage is low. A scan on its own never changes anything in the car. Only clear a code if you know why it was there.',
+    contact_h: 'Contact',
+    contact_p: 'A question, an idea, or a car the app can’t read? Write to us.',
+    privacy: 'Privacy policy'
+  },
+  de: {
+    title: 'VAG Diagnostic — Diagnose für VW, Audi, Seat, Škoda, Cupra',
+    hero_h: 'Diagnose für VW, Audi, Seat, Škoda und Cupra mit dem Handy',
+    hero_p: 'Ein OBD2-Adapter (ELM327) und ein Android-Handy. Liest Fehlercodes aller Steuergeräte, die die App erreicht, mit Beschreibungen in deiner Sprache und einem PDF-Bericht für die Werkstatt.',
+    download: 'Beta herunterladen',
+    tester: 'Tester werden',
+    download_note: 'Vorerst nur Android. Version bei Google Play folgt.',
+    need_h: 'Was du brauchst',
+    need_1: 'Ein Android-Handy',
+    need_2: 'Einen Bluetooth-OBD2-Adapter (ELM327: vLinker, OBDLink, Vgate und andere)',
+    need_3: 'Ein Auto des VAG-Konzerns (etwa ab 2004)',
+    f1_h: 'UDS und TP2.0', f1_p: 'Neuere Autos über CAN, ältere über TP2.0',
+    f2_h: 'Fehlercodes', f2_p: 'Mit Beschreibung und Suchlink',
+    f3_h: 'Live-Daten', f3_p: 'Bereitschaft, DPF bei Diesel',
+    f4_h: 'PDF-Bericht', f4_p: 'TXT und JSON, Batteriespannung',
+    test_h: 'Wir suchen Tester',
+    test_p: 'Besonders mit E-Autos und Hybriden (ID.3, ID.4, Enyaq, Q4 e-tron, Born, e-Golf, e-up!, e-tron, Taycan, GTE / iV), älteren TP2.0-Autos und neueren mit gesichertem Gateway.',
+    test_1: 'App installieren, Adapter verbinden, Zündung an.',
+    test_2: '„Fahrzeug scannen“ wählen und bis zum Ende warten.',
+    test_3: '„Testprotokoll“ öffnen, Fahrzeugdaten eintragen (ohne FIN) und „Protokoll senden“ wählen. FIN und Seriennummern werden maskiert.',
+    test_4: 'Protokoll an <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a> senden.',
+    beta_note: 'Die Beta kann Fehlercodes löschen – nur nach deiner Bestätigung und nicht bei niedriger Batteriespannung. Ein Scan allein verändert nichts am Auto. Lösche einen Fehler nur, wenn du weißt, woher er kommt.',
+    contact_h: 'Kontakt',
+    contact_p: 'Eine Frage, eine Idee oder ein Auto, das die App nicht ausliest? Schreib uns.',
+    privacy: 'Datenschutz'
+  }
+};
+document.addEventListener('DOMContentLoaded', function () {
+  var link = document.getElementById('download');
+  if (/^https:\/\//.test(DOWNLOAD_URL)) { link.href = DOWNLOAD_URL; } else { link.hidden = true; }
+});
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h-2v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg>
+      VAG Diagnostic
+    </a>
+    <nav class="lang" aria-label="Language">
+      <button data-lang="pl">PL</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1 data-t="hero_h">Diagnostyka VW, Audi, Seat, Škoda i Cupra z telefonu</h1>
+      <p data-t="hero_p">Adapter OBD2 (ELM327) i telefon z Androidem.</p>
+      <div class="actions">
+        <a id="download" class="btn btn-main" href="#" data-t="download">Pobierz wersję beta</a>
+        <a class="btn btn-line" href="#testerzy" data-t="tester">Zostań testerem</a>
+      </div>
+      <p class="note" data-t="download_note">Na razie tylko Android.</p>
+    </div>
+    <div class="card">
+      <h3 data-t="need_h">Czego potrzebujesz</h3>
+      <ul>
+        <li data-t="need_1">Telefon z Androidem</li>
+        <li data-t="need_2">Adapter OBD2 Bluetooth</li>
+        <li data-t="need_3">Auto z grupy VAG</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="features" aria-label="Features">
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 9h6v6H9zM3 10h2M3 14h2M19 10h2M19 14h2M10 3v2M14 3v2M10 19v2M14 19v2"/></svg>
+      <h3 data-t="f1_h">UDS i TP2.0</h3><p data-t="f1_p"></p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.4 3.9 2.6 17.5A1.8 1.8 0 0 0 4.2 20h15.6a1.8 1.8 0 0 0 1.6-2.5L13.6 3.9a1.8 1.8 0 0 0-3.2 0z"/></svg>
+      <h3 data-t="f2_h">Kody błędów</h3><p data-t="f2_p"></p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+      <h3 data-t="f3_h">Dane na żywo</h3><p data-t="f3_p"></p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 13h6M9 17h6"/></svg>
+      <h3 data-t="f4_h">Raport PDF</h3><p data-t="f4_p"></p>
+    </div>
+  </section>
+
+  <section id="testerzy" class="block">
+    <h2 data-t="test_h">Szukamy testerów</h2>
+    <p data-t="test_p" style="color:var(--muted)"></p>
+    <ol>
+      <li data-t="test_1"></li>
+      <li data-t="test_2"></li>
+      <li data-t="test_3"></li>
+      <li data-t="test_4"></li>
+    </ol>
+    <p class="note" data-t="beta_note"></p>
+  </section>
+
+  <section id="kontakt" class="block">
+    <h2 data-t="contact_h">Kontakt</h2>
+    <p data-t="contact_p" style="color:var(--muted)"></p>
+    <div class="actions">
+      <a class="btn btn-main" href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 VAG Diagnostic · <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a></span>
+    <a href="privacy.html" data-t="privacy">Polityka prywatności</a>
+  </div>
+</footer>
+</body>
+</html>
