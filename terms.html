@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAG Diagnostic — Warunki i zastrzeżenia</title>
+<link rel="stylesheet" href="style.css">
+<script>
+// Język strony: zapisany wybór albo język przeglądarki (pl / de / en).
+(function () {
+  var supported = ['pl', 'en', 'de'];
+
+  function pick() {
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (supported.indexOf(saved) >= 0) return saved;
+    var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    return supported.indexOf(nav) >= 0 ? nav : 'en';
+  }
+
+  function apply(lang) {
+    var dict = (window.TEXTS || {})[lang] || {};
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var text = dict[el.getAttribute('data-t')];
+      if (text != null) el.innerHTML = text;
+    });
+    if (dict.title) document.title = dict.title;
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+        apply(b.dataset.lang);
+      });
+    });
+    apply(pick());
+  });
+})();
+</script>
+<script>
+window.TEXTS = {
+  pl: {
+    title: 'VAG Diagnostic — Warunki i zastrzeżenia',
+    back: '← Strona główna',
+    body: `
+<h1>Warunki i zastrzeżenia</h1>
+<p>Obowiązują od 9 grudnia 2026. Dotyczą aplikacji VAG Diagnostic na Androida.</p>
+<h2>Wersja beta</h2>
+<p>Aplikacja jest w fazie testów. Może zawierać błędy, a niektóre auta, sterowniki i adaptery mogą nie działać poprawnie. Korzystasz z niej na własną odpowiedzialność.</p>
+<h2>Co robi aplikacja</h2>
+<p>Odczytuje dane ze sterowników auta przez adapter OBD2. Sam skan niczego w aucie nie zmienia. Kasowanie kodów błędów wykonuje tylko po Twoim potwierdzeniu.</p>
+<h2>Kasowanie błędów</h2>
+<ul>
+<li>Skasowanie kodu nie naprawia usterki. Jeśli przyczyna zostaje, błąd wróci.</li>
+<li>Kasuj błąd tylko wtedy, gdy wiesz, skąd się wziął.</li>
+<li>Nie kasuj błędów w czasie jazdy. Auto powinno stać, z włączonym zapłonem.</li>
+<li>Nie kasuj przy niskim napięciu akumulatora — aplikacja to blokuje, ale sprawdź akumulator sam.</li>
+</ul>
+<h2>Nie zastępuje warsztatu</h2>
+<p>Opisy kodów błędów i wskazówki mają charakter informacyjny. Nie zastępują diagnozy w warsztacie ani dokumentacji producenta. Decyzje o naprawie, bezpieczeństwie i dalszej jeździe podejmujesz sam.</p>
+<h2>Adapter</h2>
+<p>Jakość adaptera OBD2 wpływa na wynik. Tanie klony ELM327 potrafią gubić odpowiedzi. Nie zostawiaj adaptera w gnieździe na postoju, jeśli rozładowuje akumulator.</p>
+<h2>Odpowiedzialność</h2>
+<p>Aplikacja jest udostępniana „tak jak jest”. W zakresie dopuszczonym przez prawo autor nie odpowiada za szkody wynikające z korzystania z aplikacji, w szczególności z kasowania błędów lub decyzji podjętych na podstawie odczytu. Nie ogranicza to Twoich praw konsumenta, których nie można wyłączyć.</p>
+<h2>Zakupy</h2>
+<p>Wersję PRO kupujesz przez Google Play, na warunkach Google Play.</p>
+<h2>Znaki towarowe</h2>
+<p>Volkswagen, Audi, Seat, Škoda i Cupra to znaki ich właścicieli. VAG Diagnostic jest niezależną aplikacją i nie jest powiązana z grupą Volkswagen.</p>
+<h2>Zmiany i kontakt</h2>
+<p>O zmianach warunków poinformujemy na tej stronie. Pytania: <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>. Zobacz też <a href="privacy.html">politykę prywatności</a>.</p>`
+  },
+  en: {
+    title: 'VAG Diagnostic — Terms and disclaimer',
+    back: '← Home',
+    body: `
+<h1>Terms and disclaimer</h1>
+<p>Effective 9 December 2026. Applies to the VAG Diagnostic Android app.</p>
+<h2>Beta version</h2>
+<p>The app is in testing. It may contain bugs, and some cars, control units and adapters may not work correctly. You use it at your own risk.</p>
+<h2>What the app does</h2>
+<p>It reads data from the car's control units through an OBD2 adapter. A scan on its own never changes anything in the car. It clears fault codes only after you confirm.</p>
+<h2>Clearing fault codes</h2>
+<ul>
+<li>Clearing a code doesn't fix the fault. If the cause remains, the code comes back.</li>
+<li>Only clear a code if you know why it was there.</li>
+<li>Don't clear codes while driving. The car should be parked with the ignition on.</li>
+<li>Don't clear codes when the battery voltage is low — the app blocks it, but check the battery yourself.</li>
+</ul>
+<h2>Not a substitute for a workshop</h2>
+<p>Fault code descriptions and hints are for information only. They don't replace a workshop diagnosis or the manufacturer's documentation. Decisions about repairs, safety and further driving are yours.</p>
+<h2>Adapter</h2>
+<p>The quality of the OBD2 adapter affects the result. Cheap ELM327 clones can drop responses. Don't leave the adapter plugged in while parked if it drains the battery.</p>
+<h2>Liability</h2>
+<p>The app is provided "as is". To the extent permitted by law, the author is not liable for damage resulting from using the app, in particular from clearing fault codes or decisions made based on a reading. This doesn't limit consumer rights that can't be excluded.</p>
+<h2>Purchases</h2>
+<p>PRO is bought through Google Play, under Google Play's terms.</p>
+<h2>Trademarks</h2>
+<p>Volkswagen, Audi, Seat, Skoda and Cupra are trademarks of their owners. VAG Diagnostic is an independent app and is not affiliated with the Volkswagen Group.</p>
+<h2>Changes and contact</h2>
+<p>Changes to these terms will be posted on this page. Questions: <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>. See also the <a href="privacy.html">privacy policy</a>.</p>`
+  },
+  de: {
+    title: 'VAG Diagnostic — Nutzungsbedingungen und Haftungsausschluss',
+    back: '← Startseite',
+    body: `
+<h1>Nutzungsbedingungen und Hinweise</h1>
+<p>Gültig ab 9. Dezember 2026. Gilt für die Android-App VAG Diagnostic.</p>
+<h2>Beta-Version</h2>
+<p>Die App befindet sich im Test. Sie kann Fehler enthalten, und manche Autos, Steuergeräte und Adapter funktionieren eventuell nicht korrekt. Die Nutzung erfolgt auf eigene Verantwortung.</p>
+<h2>Was die App macht</h2>
+<p>Sie liest Daten aus den Steuergeräten über einen OBD2-Adapter. Ein Scan allein verändert nichts am Auto. Fehlercodes löscht sie nur nach deiner Bestätigung.</p>
+<h2>Fehlercodes löschen</h2>
+<ul>
+<li>Das Löschen eines Codes behebt den Fehler nicht. Bleibt die Ursache, kommt der Code wieder.</li>
+<li>Lösche einen Fehler nur, wenn du weißt, woher er kommt.</li>
+<li>Lösche keine Fehler während der Fahrt. Das Auto sollte stehen, Zündung an.</li>
+<li>Lösche nicht bei niedriger Batteriespannung — die App blockiert das, prüfe die Batterie aber selbst.</li>
+</ul>
+<h2>Kein Ersatz für die Werkstatt</h2>
+<p>Fehlerbeschreibungen und Hinweise dienen nur der Information. Sie ersetzen keine Werkstattdiagnose und keine Herstellerdokumentation. Entscheidungen über Reparatur, Sicherheit und Weiterfahrt triffst du selbst.</p>
+<h2>Adapter</h2>
+<p>Die Qualität des OBD2-Adapters beeinflusst das Ergebnis. Billige ELM327-Klone verlieren manchmal Antworten. Lass den Adapter beim Parken nicht stecken, wenn er die Batterie entlädt.</p>
+<h2>Haftung</h2>
+<p>Die App wird „wie besehen“ bereitgestellt. Soweit gesetzlich zulässig, haftet der Autor nicht für Schäden durch die Nutzung der App, insbesondere durch das Löschen von Fehlercodes oder Entscheidungen auf Grundlage eines Auslesens. Unabdingbare Verbraucherrechte bleiben unberührt.</p>
+<h2>Käufe</h2>
+<p>PRO kaufst du über Google Play zu den Bedingungen von Google Play.</p>
+<h2>Marken</h2>
+<p>Volkswagen, Audi, Seat, Škoda und Cupra sind Marken ihrer Inhaber. VAG Diagnostic ist eine unabhängige App und steht in keiner Verbindung zum Volkswagen-Konzern.</p>
+<h2>Änderungen und Kontakt</h2>
+<p>Änderungen dieser Bedingungen veröffentlichen wir auf dieser Seite. Fragen: <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a>. Siehe auch die <a href="privacy.html">Datenschutzerklärung</a>.</p>`
+  }
+};
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./" data-t="back">← Strona główna</a>
+    <nav class="lang" aria-label="Language">
+      <button data-lang="pl">PL</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc" data-t="body">
+  <h1>Warunki i zastrzeżenia</h1>
+  <p>Kontakt: <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a></p>
+</main>
+<footer>
+  <div class="wrap"><span>© 2026 VAG Diagnostic · <a href="mailto:diagnos.vag@gmail.com">diagnos.vag@gmail.com</a></span></div>
+</footer>
+</body>
+</html>
